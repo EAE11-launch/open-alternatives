@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="description" content="Dynamic directory of 179 curated open-source, free, and web-based alternatives to popular paid software across 16 categories." />
+  <title>OpenAlt — Free, Open-Source &amp; Web-Based Software Alternatives</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <button id="mobile-cat-toggle" class="icon-btn mobile-only" type="button" aria-label="Toggle categories" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <a href="#top" class="brand" id="brand-reset">
+          <span class="brand-mark" aria-hidden="true">OA</span>
+          <span class="brand-text">
+            <strong>OpenAlt</strong>
+            <small>Free &amp; FOSS Directory</small>
+          </span>
+        </a>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="open-calculator-btn" class="btn btn-accent-subtle" type="button">
+          <span aria-hidden="true">💰</span>
+          <span>Savings Calculator</span>
+        </button>
+        <button id="open-stack-btn" class="btn btn-ghost" type="button">
+          <span aria-hidden="true">★</span>
+          <span>My Stack</span>
+          <span id="saved-count-badge" class="pill-count">0</span>
+        </button>
+        <button id="open-add-btn" class="btn btn-primary" type="button">
+          <span aria-hidden="true">＋</span>
+          <span>Add Tool</span>
+        </button>
+        <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="Toggle light or dark theme" title="Toggle theme (T)">
+          <span id="theme-icon" aria-hidden="true">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Instant Search -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="hero-live-stats">Loading directory…</span>
+      </div>
+      <h1>Ditch Subscription Sprawl.<br /><span class="gradient-text">Find Free &amp; Open-Source Alternatives.</span></h1>
+      <p class="hero-sub">
+        Search by any paid software you want to replace — from Photoshop, Microsoft Office, and Notion to AutoCAD, Jira, and QuickBooks. Filter by browser-only web apps, self-hostable tools, and platforms in real time.
+      </p>
+
+      <div class="search-shell">
+        <label for="search-input" class="sr-only">Search by paid software, alternative name, category, or tag</label>
+        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input
+          id="search-input"
+          type="search"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Type a paid tool to replace (e.g. Photoshop, Notion, Acrobat, Zoom, Jira)…"
+        />
+        <button id="clear-search-btn" class="clear-search hidden" type="button" aria-label="Clear search">✕</button>
+        <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+      </div>
+
+      <div class="quick-chips-wrap">
+        <span class="quick-label">Replace:</span>
+        <div id="quick-search-chips" class="quick-chips" role="group" aria-label="Popular paid software quick filters"></div>
+      </div>
+
+      <!-- Dynamic KPI Strip -->
+      <div class="kpi-strip" aria-label="Directory statistics">
+        <div class="kpi-card">
+          <span class="kpi-value" id="kpi-total">0</span>
+          <span class="kpi-label">Curated Tools</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value" id="kpi-foss">0</span>
+          <span class="kpi-label">Open Source (FOSS)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value" id="kpi-web">0</span>
+          <span class="kpi-label">Web-Based Apps</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value" id="kpi-selfhost">0</span>
+          <span class="kpi-label">Self-Hostable</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Directory Layout -->
+  <div class="layout-shell">
+    <!-- Category Sidebar -->
+    <aside id="category-sidebar" class="sidebar" aria-label="Software categories">
+      <div class="sidebar-header">
+        <h2>Categories</h2>
+        <button id="close-sidebar-btn" class="icon-btn mobile-only" type="button" aria-label="Close categories">✕</button>
+      </div>
+      <nav id="category-nav" class="category-nav"></nav>
+
+      <div class="sidebar-footer-card">
+        <h3>Want to ditch subscriptions?</h3>
+        <p>Estimate how much you can save every year and build your custom free software stack.</p>
+        <button id="sidebar-calc-btn" class="btn btn-accent-subtle btn-block" type="button">Open Savings Calculator →</button>
+      </div>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="main-panel">
+      <!-- Sticky Filter & View Toolbar -->
+      <div class="toolbar">
+        <div class="filter-row">
+          <div class="toggle-group" role="group" aria-label="Quick attribute filters">
+            <button class="chip-toggle" id="toggle-web" type="button" aria-pressed="false">⚡ Web-Based Only</button>
+            <button class="chip-toggle" id="toggle-selfhost" type="button" aria-pressed="false">🐳 Self-Hostable</button>
+            <button class="chip-toggle" id="toggle-featured" type="button" aria-pressed="false">✨ Top Picks</button>
+            <button class="chip-toggle" id="toggle-saved" type="button" aria-pressed="false">★ Saved Only</button>
+          </div>
+
+          <div class="select-group">
+            <label class="select-wrap">
+              <span class="sr-only">Filter by license model</span>
+              <select id="filter-license" aria-label="License model">
+                <option value="all">All Licenses</option>
+                <option value="Open Source">Open Source Only</option>
+                <option value="Free">Freeware / Freemium</option>
+              </select>
+            </label>
+
+            <label class="select-wrap">
+              <span class="sr-only">Filter by platform</span>
+              <select id="filter-platform" aria-label="Platform">
+                <option value="all">All Platforms</option>
+                <option value="Web">Web / Browser</option>
+                <option value="Windows">Windows</option>
+                <option value="macOS">macOS</option>
+                <option value="Linux">Linux</option>
+                <option value="iOS">iOS</option>
+                <option value="Android">Android</option>
+                <option value="Docker">Docker</option>
+              </select>
+            </label>
+
+            <label class="select-wrap">
+              <span class="sr-only">Sort results</span>
+              <select id="sort-select" aria-label="Sort order">
+                <option value="featured">Sort: Featured First</option>
+                <option value="az">Sort: Name (A → Z)</option>
+                <option value="za">Sort: Name (Z → A)</option>
+                <option value="category">Sort: Category</option>
+                <option value="platforms">Sort: Most Platforms</option>
+              </select>
+            </label>
+
+            <div class="view-switch" role="group" aria-label="View layout">
+              <button id="view-grid-btn" class="view-btn active" type="button" aria-pressed="true" title="Card Grid View">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              </button>
+              <button id="view-table-btn" class="view-btn" type="button" aria-pressed="false" title="Comparison Table View">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <div class="results-meta">
+            <h2 id="active-heading">All Alternatives</h2>
+            <p id="results-count" aria-live="polite">Showing 0 tools</p>
+          </div>
+          <div class="results-actions">
+            <button id="share-view-btn" class="btn btn-sm btn-ghost" type="button" title="Copy shareable link to current filter">🔗 Copy Filter Link</button>
+            <button id="reset-filters-btn" class="btn btn-sm btn-ghost hidden" type="button">↺ Reset Filters</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Container (Grid or Table) -->
+      <div id="results-container" class="cards-grid"></div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon" aria-hidden="true">🔍</div>
+        <h3>No matching alternatives found</h3>
+        <p>Try a broader keyword, clear one of your active filters, or add a tool to your personal catalog.</p>
+        <div class="empty-actions">
+          <button id="empty-reset-btn" class="btn btn-primary" type="button">Reset All Filters</button>
+          <button id="empty-add-btn" class="btn btn-ghost" type="button">＋ Add Missing Tool</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>OpenAlt</strong> — Dynamic Directory of Free, Open-Source &amp; Web-Based Alternatives.
+        <span class="footer-muted">Built with zero external JS frameworks. All data &amp; custom entries work offline and on GitHub Pages.</span>
+      </div>
+      <div class="footer-links">
+        <button id="export-all-json-btn" class="text-btn" type="button">Export Catalog JSON</button>
+        <label class="text-btn import-label">
+          Import Custom JSON
+          <input id="import-json-input" type="file" accept="application/json" class="sr-only" />
+        </label>
+        <a href="#top" class="text-btn">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS (Native <dialog>) ==================== -->
+
+  <!-- 1. Tool Details Dialog -->
+  <dialog id="detail-dialog" class="modal" aria-labelledby="detail-title">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <div class="detail-title-group">
+          <span id="detail-cat-badge" class="badge badge-neutral"></span>
+          <h2 id="detail-title">Tool Name</h2>
+        </div>
+        <button class="icon-btn modal-close" type="button" data-close-dialog aria-label="Close details">✕</button>
+      </div>
+      <div id="detail-body" class="modal-body"></div>
+    </div>
+  </dialog>
+
+  <!-- 2. Savings Calculator & Stack Builder Dialog -->
+  <dialog id="calc-dialog" class="modal" aria-labelledby="calc-title">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="calc-title">💰 Subscription Savings Calculator</h2>
+          <p class="modal-subtitle">Check off paid apps you use (adjust monthly costs if needed) to see your free replacement stack &amp; yearly savings.</p>
+        </div>
+        <button class="icon-btn modal-close" type="button" data-close-dialog aria-label="Close calculator">✕</button>
+      </div>
+      <div class="modal-body calc-layout">
+        <div class="calc-presets-col">
+          <div class="calc-col-head">
+            <h3>Select Your Paid Subscriptions</h3>
+            <div class="calc-quick-btns">
+              <button id="calc-select-popular" class="text-btn" type="button">Popular Bundle</button>
+              <button id="calc-clear-all" class="text-btn" type="button">Clear</button>
+            </div>
+          </div>
+          <div id="calc-presets-list" class="calc-presets-list"></div>
+        </div>
+        <div class="calc-summary-col">
+          <div class="savings-hero">
+            <div class="savings-stat">
+              <span>Estimated Monthly Savings</span>
+              <strong id="calc-monthly-total">$0</strong>
+            </div>
+            <div class="savings-stat accent">
+              <span>Estimated Annual Savings</span>
+              <strong id="calc-yearly-total">$0</strong>
+            </div>
+          </div>
+          <div class="calc-recs-head">
+            <h3>Your Free Replacement Stack (<span id="calc-rec-count">0</span>)</h3>
+            <button id="calc-save-all-btn" class="btn btn-sm btn-primary" type="button" disabled>★ Save All to My Stack</button>
+          </div>
+          <div id="calc-recommendations" class="calc-recommendations">
+            <p class="muted-note">Select one or more paid subscriptions on the left to build your personalized free replacement stack.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 3. Saved Stack Dialog -->
+  <dialog id="stack-dialog" class="modal" aria-labelledby="stack-title">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <div>
+          <h2 id="stack-title">★ My Saved Free Stack</h2>
+          <p class="modal-subtitle">Your bookmarked alternatives are saved locally in your browser.</p>
+        </div>
+        <button class="icon-btn modal-close" type="button" data-close-dialog aria-label="Close saved stack">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="stack-toolbar">
+          <button id="copy-stack-md-btn" class="btn btn-sm btn-accent-subtle" type="button">📋 Copy as Markdown</button>
+          <button id="export-stack-json-btn" class="btn btn-sm btn-ghost" type="button">⬇ Export JSON</button>
+          <button id="clear-stack-btn" class="btn btn-sm btn-danger-ghost" type="button">🗑 Clear Stack</button>
+        </div>
+        <div id="saved-stack-list" class="saved-stack-list"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 4. Add Custom Tool Dialog -->
+  <dialog id="add-dialog" class="modal" aria-labelledby="add-title">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <div>
+          <h2 id="add-title">＋ Add an Alternative to Directory</h2>
+          <p class="modal-subtitle">Dynamically add your favorite open-source or free web tool (stored in your browser and exportable).</p>
+        </div>
+        <button class="icon-btn modal-close" type="button" data-close-dialog aria-label="Close add tool form">✕</button>
+      </div>
+      <form id="add-tool-form" class="modal-body form-grid">
+        <div class="field">
+          <label for="f-name">Tool Name *</label>
+          <input id="f-name" name="name" type="text" required placeholder="e.g. Photopea, Penpot, Blender" />
+        </div>
+        <div class="field">
+          <label for="f-category">Category *</label>
+          <select id="f-category" name="category" required></select>
+        </div>
+        <div class="field field-full">
+          <label for="f-replaces">Replaces Paid Software * <small>(comma-separated)</small></label>
+          <input id="f-replaces" name="replaces" type="text" required placeholder="e.g. Adobe Photoshop, Affinity Photo" />
+        </div>
+        <div class="field field-full">
+          <label for="f-summary">Short Description *</label>
+          <textarea id="f-summary" name="summary" rows="2" required placeholder="Why is this a great alternative?"></textarea>
+        </div>
+        <div class="field">
+          <label for="f-url">Official Website URL *</label>
+          <input id="f-url" name="url" type="url" required placeholder="https://example.org" />
+        </div>
+        <div class="field">
+          <label for="f-repo">GitHub / Source URL <small>(optional)</small></label>
+          <input id="f-repo" name="repo" type="url" placeholder="https://github.com/org/repo" />
+        </div>
+        <div class="field">
+          <label for="f-license-type">Pricing / Model *</label>
+          <select id="f-license-type" name="licenseType">
+            <option value="Open Source">Open Source</option>
+            <option value="Freeware">Freeware (100% Free)</option>
+            <option value="Freemium">Freemium (Generous Free Tier)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-license">License Name</label>
+          <input id="f-license" name="license" type="text" placeholder="e.g. MIT, GPL-3.0, Apache-2.0" />
+        </div>
+        <div class="field field-full">
+          <span class="field-label">Platforms *</span>
+          <div class="checkbox-pills" id="f-platforms">
+            <label><input type="checkbox" value="Web" checked /> Web</label>
+            <label><input type="checkbox" value="Windows" /> Windows</label>
+            <label><input type="checkbox" value="macOS" /> macOS</label>
+            <label><input type="checkbox" value="Linux" /> Linux</label>
+            <label><input type="checkbox" value="iOS" /> iOS</label>
+            <label><input type="checkbox" value="Android" /> Android</label>
+            <label><input type="checkbox" value="Docker" /> Docker</label>
+          </div>
+        </div>
+        <div class="field field-full checkbox-inline-row">
+          <label><input id="f-selfhost" type="checkbox" /> Self-Hostable</label>
+          <label><input id="f-featured" type="checkbox" /> Mark as Top Pick</label>
+        </div>
+        <div class="field field-full">
+          <label for="f-tags">Extra Search Tags <small>(comma-separated)</small></label>
+          <input id="f-tags" name="tags" type="text" placeholder="e.g. browser, no-install, privacy" />
+        </div>
+        <div class="form-actions field-full">
+          <button class="btn btn-ghost" type="button" data-close-dialog>Cancel</button>
+          <button class="btn btn-primary" type="submit">Add to Directory</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
